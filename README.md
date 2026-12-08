@@ -170,3 +170,12 @@ El script `predeploy` ejecuta automáticamente `npm run build` antes de `deploy`
 ```
 
 `node_modules/` y `dist/` son directorios generados localmente: el primero contiene dependencias instaladas y el segundo el resultado del build.
+
+## Pruebas y Calidad de Código
+
+### Pruebas Unitarias e Integración (Jest + React Testing Library)
+Ejecuta la suite de pruebas y genera el reporte de cobertura (>95% en Stmts, Funcs y Lines):
+```bash
+npm test
+npm run test:coverage
+
