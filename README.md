@@ -174,8 +174,7 @@ El script `predeploy` ejecuta automáticamente `npm run build` antes de `deploy`
 ## Pruebas y Calidad de Código
 
 ### Pruebas Unitarias e Integración (Jest + React Testing Library)
-Ejecuta la suite de pruebas y genera el reporte de cobertura (>95% en Stmts, Funcs y Lines):
+Ejecuta la suite de pruebas y genera el reporte de cobertura (>90% en Stmts, Funcs y Lines):
 ```bash
 npm test
 npm run test:coverage
-
