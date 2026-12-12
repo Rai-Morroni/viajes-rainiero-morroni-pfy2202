@@ -30,7 +30,7 @@ export const destinos = [
     id: '4',
     nombre: 'Cancún',
     pais: 'México',
-    descripcion: 'Playas de arena blanca, aguas turquesas del Caribe y cercanía a vestigios arqueológicos mayas.',
+    descripcion: 'Playas de arena blanca, aguas cristalinas y turquesas del Caribe y cercanía a vestigios arqueológicos mayas.',
     actividadesPopulares: ['Chichén Itzá', 'Isla Mujeres', 'Cenotes de Yucatán', 'Snorkel en arrecifes'],
     imagen: 'https://images.unsplash.com/photo-1552074284-5e88ef1aef18?auto=format&fit=crop&w=800&q=80',
   },

@@ -5,13 +5,15 @@ import { destinos, vuelos, hoteles } from './data';
 // las respuestas usan las mismas estructuras que consumiría un backend real.
 export const handlers = [
   // --- API REST: Obtener listado de destinos ---
-  http.get('/api/destinos', async () => {
+  // Se usa un patrón comodín para que la URL base de la aplicación no afecte a los tests (*/api/destinos).
+  http.get('*/api/destinos', async () => {
     await delay(400); // Simula latencia de red
     return HttpResponse.json(destinos);
   }),
 
   // --- API REST: Obtener un destino específico por ID ---
-  http.get('/api/destinos/:id', async ({ params }) => {
+  // Se usa un patrón comodín para que la URL base de la aplicación no afecte a los tests (*/api/destinos/:id).
+  http.get('*/api/destinos/:id', async ({ params }) => {
     await delay(300);
     const destino = destinos.find((d) => d.id === params.id);
     if (!destino) {

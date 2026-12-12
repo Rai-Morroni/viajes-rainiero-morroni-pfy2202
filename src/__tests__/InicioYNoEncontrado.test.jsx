@@ -19,13 +19,13 @@ describe('Páginas Inicio y NoEncontrado', () => {
 
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
 
-    const input = screen.queryByRole('textbox');
-    if (input) {
-      await user.type(input, 'Tokio');
-      await user.click(screen.getByRole('button', { name: /continuar/i }));
-      expect(screen.getByText('Vista Destinos')).toBeInTheDocument();
+    const input = screen.getByRole('textbox');
+    await user.type(input, 'Tokio');
+    await user.click(screen.getByRole('button', { name: /continuar/i }));
+    
+    expect(screen.getByText('Vista Destinos')).toBeInTheDocument();
     }
-  });
+  );
 
   test('NoEncontrado muestra el mensaje 404 y enlace al inicio', () => {
     render(

@@ -1,16 +1,21 @@
-const transformImportMetaHot = ({ types: t }) => ({
+const transformImportMeta = ({ types: t }) => ({
   visitor: {
-    MemberExpression(path) {
-      const { object, property, computed } = path.node;
-
+    MetaProperty(path) {
       if (
-        !computed &&
-        t.isMetaProperty(object) &&
-        t.isIdentifier(object.meta, { name: 'import' }) &&
-        t.isIdentifier(object.property, { name: 'meta' }) &&
-        t.isIdentifier(property, { name: 'hot' })
+        t.isIdentifier(path.node.meta, { name: 'import' }) &&
+        t.isIdentifier(path.node.property, { name: 'meta' })
       ) {
-        path.replaceWith(t.booleanLiteral(false));
+        path.replaceWith(
+          t.objectExpression([
+            t.objectProperty(t.identifier('hot'), t.booleanLiteral(false)),
+            t.objectProperty(
+              t.identifier('env'),
+              t.objectExpression([
+                t.objectProperty(t.identifier('BASE_URL'), t.stringLiteral('/')),
+              ])
+            ),
+          ])
+        );
       }
     },
   },
@@ -30,6 +35,6 @@ module.exports = (api) => {
       ],
       ['@babel/preset-react', { runtime: 'automatic' }],
     ],
-    plugins: isTest ? [transformImportMetaHot] : [],
+    plugins: isTest ? [transformImportMeta] : [],
   };
 };

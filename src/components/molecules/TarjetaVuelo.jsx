@@ -1,11 +1,5 @@
 import { Badge } from '../atoms/Badge';
-
-// Traduce el estado de disponibilidad del vuelo a una variante visual de Badge.
-function obtenerVarianteEstado(disponibilidad) {
-  if (disponibilidad === 'Disponible') return 'verde';
-  if (disponibilidad === 'Agotado') return 'rojo';
-  return 'amarillo';
-}
+import { obtenerVarianteEstado } from '../../utils/estadoDisponibilidad';
 
 // Muestra aerolínea, itinerario, precio y disponibilidad de un vuelo.
 export function TarjetaVuelo({ vuelo }) {

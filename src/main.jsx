@@ -13,7 +13,8 @@ async function enableMocking() {
     serviceWorker: {
       url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
     },
-    onUnhandledRequest: 'bypass',
+    // Se modifica 'bypass' por 'warn' para que las solicitudes no interceptadas se registren en la consola.
+    onUnhandledRequest: 'warn',
   });
 }
 
